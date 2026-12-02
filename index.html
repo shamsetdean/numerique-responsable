@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Icônes : Lucide (https://lucide.dev), licence ISC -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le numérique responsable dans les collectivités : le guide animé</title>
+<meta name="description" content="Guide animé pour les collectivités : loi REEN, stratégie numérique responsable, achats issus du réemploi, matériel réformé et écoconception des services numériques.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://shamsetdean.github.io/numerique-responsable/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://shamsetdean.github.io/numerique-responsable/">
+<meta property="og:title" content="Le numérique responsable dans les collectivités : le guide animé">
+<meta property="og:description" content="Loi REEN, stratégie, achats, réemploi, écoconception. Tout est sourcé, rien n'est inventé.">
+<meta property="og:image" content="https://shamsetdean.github.io/numerique-responsable/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le numérique responsable dans les collectivités, guide animé, avec un écran et une feuille">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le numérique responsable dans les collectivités : le guide animé">
+<meta name="twitter:description" content="Loi REEN, stratégie, achats, réemploi, écoconception. Tout est sourcé, rien n'est inventé.">
+<meta name="twitter:image" content="https://shamsetdean.github.io/numerique-responsable/og-image.png">
+<style>
+  :root{
+    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
+    --navh:52px; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+  a{color:var(--teal)}
+  img,svg{display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  svg.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  section[id],footer[id]{scroll-margin-top:calc(var(--navh) + 8px)}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .right button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+  .skip:focus{top:12px}
+  .hint-kbd{font-size:.82rem;color:var(--muted);margin-top:10px}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold),var(--teal));z-index:60}
+
+  /* Navigation */
+  nav{position:sticky;top:0;height:var(--navh);background:rgba(251,248,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:50}
+  nav .wrap{height:100%;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;font-size:.88rem;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{text-decoration:none;color:var(--muted);font-weight:600;position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--accent);transition:width .3s}
+  nav a:hover,nav a.active{color:var(--ink)}
+  nav a.active::after,nav a:hover::after{width:100%}
+
+  /* Hero */
+  header.hero{min-height:92vh;display:flex;flex-wrap:wrap;align-content:center;align-items:center;position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:80px 0}
+  .hero .wrap{position:relative;z-index:2;flex:1 1 100%;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;width:100%}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .shield-box{display:none}}
+  .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4.3rem);margin:20px 0 16px}
+  .hero h1 .typed{color:var(--gold);border-right:3px solid var(--gold);padding-right:4px;animation:caret 1s step-end infinite}
+  @keyframes caret{50%{border-color:transparent}}
+  .hero p{max-width:560px;font-size:1.12rem;opacity:.9}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--white);padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(228,87,46,.35)}
+  .hero .btn{margin-top:30px}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .brand{position:absolute;top:22px;left:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;opacity:0;animation:slidein .5s .1s ease forwards}
+  .brand-mark{width:38px;height:38px;transition:transform .4s}
+  .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
+  .brand span{display:flex;flex-direction:column;line-height:1.05}
+  .brand b{font-family:Georgia,serif;font-size:1.15rem;letter-spacing:.02em}
+  .brand small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  @media(max-width:860px){.brand{position:relative;top:auto;left:auto;margin:0 24px 18px}}
+  .socials{position:absolute;top:24px;right:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100% - 48px)}
+  .socials a{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--paper);text-decoration:none;border:1px solid rgba(251,248,241,.22);padding:6px 12px;border-radius:999px;opacity:0;animation:slidein .5s ease forwards;transition:background .25s,border-color .25s,transform .25s,color .25s}
+  .socials a svg.ico{width:14px;height:14px;transition:transform .4s}
+  .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+  .socials a:hover svg.ico{transform:scale(1.2) rotate(-8deg)}
+  .socials a:nth-of-type(1){animation-delay:.2s}.socials a:nth-of-type(2){animation-delay:.3s}.socials a:nth-of-type(3){animation-delay:.4s}.socials a:nth-of-type(4){animation-delay:.5s}.socials a:nth-of-type(5){animation-delay:.6s}
+  @keyframes slidein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){.socials{position:relative;top:auto;right:auto;justify-content:flex-start;padding:0 24px;margin-bottom:24px;max-width:none}}
+  .bits{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .bit{position:absolute;top:-40px;font-family:"Courier New",monospace;color:var(--teal);opacity:.3;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  .shield-box{display:flex;justify-content:center}
+  .shield{width:100%;max-width:320px;animation:float 5s ease-in-out infinite}
+  .shield .draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.4s .3s ease forwards}
+  .shield .lock{transform-origin:100px 125px;animation:pop .6s 2.2s both cubic-bezier(.3,1.6,.6,1)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(251,248,241,.5);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+  /* Sections */
+  section{padding:96px 0;border-bottom:1px solid var(--soft);position:relative}
+  section:nth-of-type(even){background:#f5f1e6}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  section h2{font-size:clamp(1.8rem,3.8vw,2.7rem);margin:8px 0 16px}
+  .lead{font-size:1.08rem;color:var(--muted);max-width:740px}
+  .ref{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--soft);padding:2px 9px;border-radius:6px;color:var(--ink)}
+  .grid{display:grid;gap:18px;margin-top:36px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.g3,.g2{grid-template-columns:1fr}section{padding:70px 0}}
+
+  /* Apparition échelonnée */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+  .reveal.on{opacity:1;transform:none}
+
+  /* Frise */
+  .tl{background:var(--white);border-radius:var(--radius);padding:24px;border-top:6px solid var(--c,var(--teal));box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .tl .yr{font-family:Georgia,serif;font-size:2.2rem;color:var(--c,var(--teal));line-height:1}
+  .tl b{display:block;margin:10px 0 6px}
+
+  /* Inclinaison au survol */
+  .tilt{transition:transform .2s ease;transform-style:preserve-3d;will-change:transform}
+
+  /* Détecteur */
+  .chip{background:var(--white);border:2px solid var(--soft);border-radius:14px;padding:18px;cursor:pointer;font-weight:600;transition:border-color .25s,background .25s,transform .25s;user-select:none;height:100%}
+  .chip .who{display:inline-block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px;display:block}
+  .chip:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .chip .ans{display:block;font-weight:400;font-size:.9rem;margin-top:0;max-height:0;opacity:0;overflow:hidden;transition:all .4s}
+  .chip.open .ans{max-height:160px;opacity:1;margin-top:10px}
+  .chip.yes.open{border-color:var(--teal);background:#e8f6f4}
+  .chip.no.open{border-color:var(--gold);background:#fdf3de}
+  .chip.open{animation:shake .4s}
+  @keyframes shake{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+
+  /* Cartes retournables : hauteur commune, pas de débordement */
+  .flip{perspective:1000px;cursor:pointer;min-height:240px}
+  .flip-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip.turned .flip-in{transform:rotateY(180deg)}
+  .face{grid-area:1/1;border-radius:var(--radius);padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:var(--ink);color:var(--paper)}
+  .front .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold);line-height:1}
+  .front h3{font-size:1.25rem;margin-top:10px}
+  .front small{opacity:.6;margin-top:12px;display:flex;align-items:center;gap:6px}
+  .back{background:var(--teal);color:var(--white);transform:rotateY(180deg);font-size:.95rem}
+
+  /* Check-list */
+  .check{display:grid;gap:12px;margin-top:34px}
+  .item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border-radius:14px;padding:18px 20px;cursor:pointer;border:2px solid transparent;transition:border-color .25s,transform .25s}
+  .item:hover{border-color:var(--soft);transform:translateX(6px)}
+  .box{width:30px;height:30px;margin-top:2px;border:2.5px solid var(--ink);border-radius:8px;flex:none;display:grid;place-items:center;transition:all .25s}
+  .box svg{width:18px;height:18px;stroke:var(--white);stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+  .item.done .box{background:var(--teal);border-color:var(--teal);transform:scale(1.1)}
+  .item.done .box svg{stroke-dashoffset:0}
+  .item.done h3{text-decoration:line-through;text-decoration-color:var(--teal)}
+  .item h3{font-family:inherit;font-size:1.04rem}
+  .item p{font-size:.92rem;color:var(--muted)}
+  .meter{margin-top:24px;background:var(--soft);border-radius:999px;height:16px;overflow:hidden}
+  .meter div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s;background-size:200% 100%;animation:shine 3s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .meter-label{font-weight:700;margin-top:8px}
+
+  /* Cartes génériques */
+  .card{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .card h3{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:1.2rem}
+  .card h3 .ico{color:var(--accent)}
+  .list{list-style:none}
+  .list li{padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--soft)}
+  .list li:last-child{border:none}
+  .list li::before{content:"";position:absolute;left:4px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+  /* Orbite DPO */
+  .orbit-zone{display:flex;align-items:center;justify-content:center;height:100%;padding:40px 0;overflow:hidden}
+  .orbit{position:relative;width:min(calc(100% - 100px),320px);aspect-ratio:1}
+  .orbit .track{position:absolute;inset:12%;border:2px dashed rgba(20,33,61,.18);border-radius:50%}
+  .orbit .core{position:absolute;inset:33%;border-radius:50%;background:var(--accent);color:var(--white);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,87,46,.4)}100%{box-shadow:0 0 0 26px rgba(228,87,46,0)}}
+  .ring{position:absolute;inset:0;animation:spin 32s linear infinite}
+  .sat{position:absolute;width:0;height:0;animation:spin 32s linear infinite reverse}
+  .sat span{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--paper);font-size:.76rem;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .types .type{background:var(--soft);border-radius:14px;padding:18px;height:100%}
+  .type b{display:block;color:var(--accent);margin-bottom:4px}
+  .warn{margin-top:22px;background:#fdf3de;border-left:6px solid var(--gold);padding:18px 20px;border-radius:10px}
+
+  /* Parcours pour devenir DPO */
+  .path{position:relative;margin-top:40px;padding-left:56px}
+  .path .line{position:absolute;left:21px;top:10px;bottom:10px;width:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+  .path .line i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--teal),var(--gold),var(--accent));transition:height .2s linear}
+  .step{position:relative;background:var(--white);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(20,33,61,.06)}
+  .step:last-child{margin-bottom:0}
+  .step .dot{position:absolute;left:-48px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--white);border:3px solid var(--soft);display:grid;place-items:center;font-weight:800;font-size:.9rem;transition:all .4s}
+  .step.lit .dot{background:var(--teal);border-color:var(--teal);color:var(--white);transform:scale(1.12)}
+  .step h3{font-size:1.15rem;margin-bottom:6px}
+  .bars{display:grid;gap:10px;margin-top:14px}
+  .bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.9rem}
+  @media(max-width:520px){.bar{grid-template-columns:100px 1fr 44px}}
+  .bar .track2{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar b{text-align:right}
+
+  /* Jeu peut / ne peut pas */
+  .game{margin-top:34px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.9rem}
+  .stmt{font-family:Georgia,serif;font-size:1.35rem;margin:20px 0;min-height:3.4em;display:flex;align-items:center;transition:opacity .25s,transform .25s}
+  .stmt.out{opacity:0;transform:translateX(-30px)}
+  .game-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gbtn{border:none;border-radius:12px;padding:16px;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+  .gbtn:hover:not([disabled]){transform:translateY(-2px)}
+  .gbtn[disabled]{opacity:.55;cursor:default}
+  .gbtn.can{background:#e8f6f4;color:#0f6b61}
+  .gbtn.cannot{background:#fde8e2;color:#a23a1b}
+  .gfeed{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .gfeed.show{display:block;animation:fadeup .35s}
+  @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+  .piles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:640px){.piles,.game-btns{grid-template-columns:1fr}}
+  .pile{border-radius:14px;padding:16px;min-height:80px}
+  .pile h4{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .pile.can{background:#e8f6f4} .pile.cannot{background:#fde8e2}
+  .pile div{font-size:.86rem;padding:6px 0;border-bottom:1px dashed rgba(20,33,61,.12);animation:fadeup .4s}
+
+  /* Droits */
+  .rights{margin-top:30px;display:grid;gap:10px}
+  .right{background:var(--white);border-radius:14px;overflow:hidden;border:2px solid transparent;transition:border-color .3s}
+  .right.open{border-color:var(--teal)}
+  .right button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:18px 22px;font-weight:700}
+  .right .plus{transition:transform .3s;font-size:1.5rem;line-height:1;color:var(--accent)}
+  .right.open .plus{transform:rotate(45deg)}
+  .right .body{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 22px;color:var(--muted)}
+  .right.open .body{max-height:240px;padding-bottom:18px}
+  .delay{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .delay .pill{background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700}
+  .delay .pill.alt{background:var(--gold);color:var(--ink)}
+
+  /* Chrono 72 h */
+  .alarm{margin-top:34px;background:var(--ink);color:var(--paper);border-radius:22px;padding:34px;display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+  @media(max-width:720px){.alarm{grid-template-columns:1fr;text-align:center}.alarm .steps3{text-align:left}}
+  .clock{width:190px;height:190px;margin:0 auto;position:relative}
+  .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .clock .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:2.3rem;color:var(--gold)}
+  .alarm.ringing .clock{animation:shake .3s 3}
+  .steps3{display:grid;gap:10px;margin:16px 0}
+  .steps3 div{background:rgba(255,255,255,.08);padding:12px 14px;border-radius:10px}
+  .alarm .ref{background:rgba(255,255,255,.12);color:inherit}
+
+  /* Sanctions */
+  .lvl{border-radius:var(--radius);padding:24px;color:var(--white);height:100%}
+  .lvl .big{font-family:Georgia,serif;font-size:2.1rem;display:block;line-height:1.1;margin-bottom:8px}
+  .counter{font-variant-numeric:tabular-nums}
+
+  /* Quiz */
+  .quiz{margin-top:30px;background:var(--white);border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(20,33,61,.08);position:relative;overflow:hidden}
+  .q-head{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:.9rem}
+  .q-bar{height:6px;background:var(--soft);border-radius:999px;margin-top:10px;overflow:hidden}
+  .q-bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+  .q-text{font-family:Georgia,serif;font-size:1.4rem;margin:18px 0 20px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;background:var(--paper);border:2px solid var(--soft);border-radius:12px;padding:14px 16px;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+  .opt:hover:not([disabled]){border-color:var(--ink);transform:translateX(4px)}
+  .opt.good{background:#e8f6f4;border-color:var(--teal)}
+  .opt.bad{background:#fde8e2;border-color:var(--accent);animation:shake .3s 2}
+  .explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .explain.show{display:block;animation:fadeup .35s}
+  .quiz .btn{margin-top:18px}
+  .score{text-align:center}
+  .score .big{font-family:Georgia,serif;font-size:4rem;color:var(--accent)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;animation:drop 2.6s ease-in forwards;pointer-events:none}
+  @keyframes drop{to{transform:translateY(520px) rotate(720deg);opacity:0}}
+
+  /* Pied de page */
+  footer{background:var(--ink);color:var(--paper);padding:80px 0 40px}
+  footer h2{font-size:1.9rem;margin-bottom:20px}
+  footer ol{padding-left:22px;display:grid;gap:10px;font-size:.9rem}
+  footer a{color:var(--gold);word-break:break-all}
+  .legal{margin-top:50px;padding-top:18px;border-top:1px solid rgba(251,248,241,.12);font-size:.78rem;opacity:.65;transition:opacity .3s}
+  .legal:hover,.legal[open]{opacity:.9}
+  .legal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::after{content:"+";font-size:1rem;line-height:1;transition:transform .3s}
+  .legal[open] summary::after{transform:rotate(45deg)}
+  .legal-body{margin-top:12px;display:grid;gap:8px;max-width:820px;line-height:1.55;animation:fadeup .35s}
+  .legal-body a{word-break:normal}
+  .legal-ref{opacity:.7;font-style:italic}
+  .bottom{margin-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;opacity:.7}
+  #toTop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--white);border:none;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:all .3s;z-index:55}
+  #toTop.show{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .shield .draw{stroke-dashoffset:0}
+  }
+
+  .hero-ico .draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s .3s ease forwards}
+  .hero-ico .pop{transform-box:fill-box;transform-origin:center;animation:pop .6s 1.8s both cubic-bezier(.3,1.6,.6,1)}
+  .hero-ico .float2{animation:float 3s ease-in-out infinite}
+
+  .hero-ico .leaf{transform-origin:18px 28px;transform-box:view-box;animation:leaf 3.2s ease-in-out infinite}
+  @keyframes leaf{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .who{margin-top:30px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .who-row{display:flex;gap:18px;flex-wrap:wrap}
+  .who-row label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem;flex:1;min-width:220px}
+  .who-row select,.who-row input{font:inherit;padding:12px 14px;border-radius:10px;border:2px solid var(--soft);background:var(--paper);max-width:100%}
+  .who-out{margin-top:20px;padding:18px 20px;border-radius:14px;font-size:1.02rem;animation:fadeup .35s}
+  .who-out b{display:block;font-family:Georgia,serif;font-size:1.3rem;margin-bottom:6px}
+  .who-out.yes{background:#fdf3de;border-left:6px solid var(--gold)}
+  .who-out.no{background:#e8f6f4;border-left:6px solid var(--teal)}
+  .bars{margin-top:30px;background:var(--white);border-radius:22px;padding:26px 28px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .bars-t{font-weight:600;margin-bottom:14px}
+  .bar{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:12px;margin:10px 0}
+  .bar span{font-size:.9rem;color:var(--muted)}
+  .bar div{height:16px;background:var(--soft);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  .bars.in .bar i{width:var(--w)}
+  .bar b{font-family:Georgia,serif;text-align:right}
+  .lic{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .lic h3{font-size:1.25rem;margin:8px 0}
+  .lic-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  @media (prefers-reduced-motion:reduce){.hero-ico .leaf{animation:none}.bar i{transition:none}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#bases">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="bits" id="bits" aria-hidden="true"></div>
+  <a class="brand" href="#" aria-label="NUMÉRIQUE RESPONSABLE et collectivités, haut de page"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbf8f1" fill-opacity=".08" stroke="rgba(251,248,241,.25)"/><rect x="8" y="12" width="48" height="32" rx="4" fill="none" stroke="#f3a712" stroke-width="3"/><path d="M24 54h16M32 44v10" stroke="#f3a712" stroke-width="3" stroke-linecap="round"/><path d="M24 36 C24 24 32 18 42 18 C42 28 36 36 24 36 Z" fill="#f3a712"/><path d="M24 36 L34 26" stroke="#14213d" stroke-width="2" stroke-linecap="round"/></svg><span><b>NUMÉRIQUE RESPONSABLE</b><small>Collectivités</small></span></a>
+  <div class="socials" aria-label="Réseaux sociaux">
+    <a href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></svg>LinkedIn</a>
+    <a href="https://github.com/shamsetdean" target="_blank" rel="noopener" aria-label="GitHub (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg>GitHub</a>
+    <a href="https://x.com/shamsetdean" target="_blank" rel="noopener" aria-label="X (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>X</a>
+    <a href="https://www.instagram.com/shamsetdean" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" /></svg>Instagram</a>
+    <a href="https://www.facebook.com/shamsetdean" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg>Facebook</a>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Guide animé pour les collectivités territoriales</span>
+      <h1><span class="sr-only">Le numérique responsable dans les collectivités, expliqué simplement</span><span aria-hidden="true">Le numérique,<br><span class="typed" id="typed"></span></span></h1>
+      <p>Ce que la loi impose pour acheter, utiliser, concevoir et se séparer du matériel numérique, et qui doit adopter une stratégie. Chaque point renvoie aux textes officiels.</p>
+      <a class="btn" href="#bases">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Commencer la visite
+      </a>
+    </div>
+    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><g transform="translate(1 1)"><rect class="draw" x="4" y="6" width="42" height="28" rx="4" fill="#183a52" stroke="#f3a712" stroke-width="2"/><path d="M17 44h16M25 34v10" stroke="#f3a712" stroke-width="2" stroke-linecap="round"/><g class="leaf"><path d="M18 28 C18 18 25 13 33 13 C33 21 28 28 18 28 Z" fill="#1b998b"/><path d="M18 28 L27 20" stroke="#183a52" stroke-width="1.6" stroke-linecap="round"/></g></g></svg></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<nav><div class="wrap"><a href="#bases">Les bases</a><a href="#strategie">Stratégie</a><a href="#acheter">Acheter</a><a href="#separer">Se séparer</a><a href="#concevoir">Concevoir</a><a href="#jeu">Conforme ou pas</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a><a href="#mentions">Mentions légales</a></div></nav>
+
+<section id="bases"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 1</span>
+    <h2>Le numérique a une empreinte</h2>
+    <p class="lead">La loi n° 2021-1485 du 15 novembre 2021 visant à réduire l'empreinte environnementale du numérique en France, dite loi REEN, s'ajoute à la loi anti-gaspillage pour une économie circulaire (AGEC) du 10 février 2020. Ensemble, elles fixent des obligations aux collectivités à chaque étape : acheter, utiliser, concevoir, se séparer.</p>
+    <span class="ref">Loi n° 2021-1485 du 15 novembre 2021 ; loi n° 2020-105 du 10 février 2020</span>
+  </div>
+  <div class="grid g3">
+    <div class="tl reveal tilt" style="--c:var(--teal)"><div class="yr">Acheter</div><b>Réemploi et réparabilité</b><p>Une part des achats publics doit être issue du réemploi ou intégrer des matières recyclées. L'indice de réparabilité est pris en compte.</p><span class="ref">Loi AGEC, art. 55 et 58</span></div>
+    <div class="tl reveal tilt" style="--c:var(--gold);--d:.12s"><div class="yr">Planifier</div><b>Une stratégie numérique responsable</b><p>Obligatoire pour les communes et les intercommunalités à fiscalité propre de plus de 50 000 habitants.</p><span class="ref">Loi REEN, art. 35</span></div>
+    <div class="tl reveal tilt" style="--c:var(--accent);--d:.24s"><div class="yr">Se séparer</div><b>Le réemploi d'abord</b><p>Une part du matériel informatique réformé doit être orientée vers le réemploi ou la réutilisation.</p><span class="ref">Loi REEN, art. 16</span></div>
+  </div>
+</div></section>
+<section id="strategie"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 2</span>
+    <h2>Faut-il une stratégie numérique responsable ?</h2>
+    <p class="lead">Indiquez le type de collectivité et sa population.</p>
+    <span class="ref">Loi REEN, art. 35 ; décret n° 2022-1084 du 29 juillet 2022</span>
+  </div>
+  <div class="who reveal">
+    <div class="who-row">
+      <label>Type
+        <select id="snT"><option value="c">Commune</option><option value="e">Intercommunalité à fiscalité propre</option><option value="a">Département ou région</option></select></label>
+      <label>Population <input id="snN" type="number" min="0" step="1" value="12000" inputmode="numeric"></label>
+    </div>
+    <div class="who-out" id="snOut" aria-live="polite"></div>
+  </div>
+</div></section>
+<section id="acheter"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 3</span>
+    <h2>Acheter : la part du réemploi</h2>
+    <p class="lead">Depuis le 1er juillet 2024, le décret n° 2024-134 du 21 février 2024 fixe les parts minimales d'achats issus de l'économie circulaire. Deux objectifs se cumulent : le réemploi ou la réutilisation, et les matières recyclées. Ils sont exprimés en part de la dépense annuelle hors taxes.</p>
+  </div>
+  <div class="bars reveal" role="img" aria-label="Matériel informatique et téléphonie : 20 % en 2024, 25 % en 2027, 30 % en 2030, pour le réemploi et pour les matières recyclées">
+    <p class="bars-t">Matériel informatique et téléphonie : part minimale issue du réemploi ou de la réutilisation, et part intégrant des matières recyclées</p>
+    <div class="bar"><span>2024</span><div><i style="--w:20%"></i></div><b>20 %</b></div>
+    <div class="bar"><span>2027</span><div><i style="--w:25%"></i></div><b>25 %</b></div>
+    <div class="bar"><span>2030</span><div><i style="--w:30%"></i></div><b>30 %</b></div>
+  </div>
+  <div class="grid g2">
+    <div class="lic reveal tilt"><span class="lic-tag">Les dons comptent</span><h3>Acquérir par le don</h3><p>Le décret de 2024 permet de comptabiliser l'acquisition par le don pour atteindre les objectifs.</p><span class="ref">Décret n° 2024-134 ; Maximilien</span></div>
+    <div class="lic reveal tilt" style="--d:.12s"><span class="lic-tag">Réparabilité et logiciels</span><h3>Bien choisir</h3><p>L'indice de réparabilité est pris en compte lors de l'achat de produits numériques depuis le 1er janvier 2023. Les achats favorisent les logiciels conçus pour limiter leur consommation d'énergie.</p><span class="ref">Loi REEN, art. 15 ; loi AGEC, art. 55</span></div>
+  </div>
+  <div class="warn reveal">Depuis 2025, la déclaration annuelle de ces dépenses se fait sur le portail national des données ouvertes. <span class="ref">Direction des affaires juridiques, ministère de l'Économie</span></div>
+</div></section>
+<section id="separer"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 4</span>
+    <h2>Se séparer du matériel : le réemploi avant le recyclage</h2>
+    <p class="lead">Le décret n° 2023-266 du 12 avril 2023 fixe la part minimale du matériel informatique réformé à orienter vers le réemploi ou la réutilisation.</p>
+    <span class="ref">Décret n° 2023-266 du 12 avril 2023 ; décret n° 2022-1413 du 7 novembre 2022</span>
+    <p class="hint-kbd">Au clavier : touche Tab pour passer d'une carte à l'autre, Entrée ou Espace pour la retourner.</p>
+  </div>
+  <div class="bars reveal" role="img" aria-label="Matériel réformé orienté vers le réemploi : 25 % en 2023, 35 % en 2024, 50 % à partir de 2025">
+    <p class="bars-t">Part minimale du matériel informatique réformé orientée vers le réemploi ou la réutilisation</p>
+    <div class="bar"><span>2023</span><div><i style="--w:25%"></i></div><b>25 %</b></div>
+    <div class="bar"><span>2024</span><div><i style="--w:35%"></i></div><b>35 %</b></div>
+    <div class="bar"><span>2025 et après</span><div><i style="--w:50%"></i></div><b>50 %</b></div>
+  </div>
+  <div class="grid g3">
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">01</span><h3>Céder à une autre entité publique</h3><small>Retourner la carte</small></div><div class="face back">Le matériel réformé peut être cédé à une autre personne publique, pour une seconde vie dans un autre service.</div></div></div>
+    <div class="flip reveal" style="--d:.08s"><div class="flip-in"><div class="face front"><span class="num">02</span><h3>Donner à une association</h3><small>Retourner la carte</small></div><div class="face back">Les collectivités peuvent donner leur matériel réformé à des associations reconnues d'utilité publique ou d'intérêt général. <span class="ref">Décret n° 2022-1413</span></div></div></div>
+    <div class="flip reveal" style="--d:.16s"><div class="flip-in"><div class="face front"><span class="num">03</span><h3>Des prix solidaires</h3><small>Retourner la carte</small></div><div class="face back">Les associations qui revendent ce matériel respectent un prix maximal : par exemple 180 euros pour un ordinateur portable et 30 euros pour un écran. <span class="ref">Décret n° 2022-1413 du 7 novembre 2022</span></div></div></div>
+  </div>
+</div></section>
+<section id="concevoir"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 5</span>
+    <h2>Concevoir des services numériques sobres</h2>
+    <p class="lead">Prévu par l'article 25 de la loi REEN, le référentiel général de l'écoconception des services numériques (RGESN) a été publié le 17 mai 2024 par l'Arcep et l'Arcom, avec l'ADEME, et avec la collaboration de la DINUM, de l'Inria et de la CNIL. Il propose 78 critères sous forme de questions. Cochez les étapes engagées.</p>
+  </div>
+  <div class="check" id="check">
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Connaître le référentiel</h3><p>Le RGESN sert de grille pour un site, une application ou un service en ligne de la collectivité.</p><span class="ref">Arcep ; Arcom</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Évaluer le site de la collectivité</h3><p>Le référentiel permet d'évaluer ou d'autoévaluer un service, qu'il soit en ligne ou en cours de conception.</p><span class="ref">Arcep</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Faire le programme de travail</h3><p>Pour les collectivités concernées : un état des lieux, avec le bilan de l'impact environnemental du numérique et de ses usages sur le territoire.</p><span class="ref">Décret n° 2022-1084</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Adopter la stratégie</h3><p>Elle fixe des objectifs de réduction de l'empreinte environnementale du numérique et les mesures pour les atteindre.</p><span class="ref">Loi REEN, art. 35</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>En rendre compte chaque année</h3><p>Le bilan annuel de la stratégie figure dans le rapport sur la situation en matière de développement durable.</p><span class="ref">Loi REEN, art. 35 ; CGCT, art. L2311-1-1</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Déclarer les achats issus du réemploi</h3><p>La déclaration annuelle se fait sur le portail national des données ouvertes.</p><span class="ref">Ministère de l'Économie</span></div></div>
+  </div>
+  <div class="meter"><div id="meterBar"></div></div>
+  <p class="meter-label" id="meterLabel" aria-live="polite">0 % de la check-list cochée</p>
+</div></section>
+<section id="jeu"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 6</span>
+    <h2>Conforme ou pas ?</h2>
+    <p class="lead">Dix situations de gestion du numérique dans une collectivité.</p>
+  </div>
+  <div class="game reveal" id="game">
+    <div class="game-top"><span id="gCount">Affirmation 1 sur 10</span><span id="gScore">Bonnes réponses : 0</span></div>
+    <div class="stmt" id="gStmt" aria-live="polite"></div>
+    <div class="game-btns" role="group" aria-label="Votre réponse">
+      <button class="gbtn can" data-v="1"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Conforme</button>
+      <button class="gbtn cannot" data-v="0"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Pas conforme</button>
+    </div>
+    <div class="gfeed" id="gFeed" aria-live="polite"></div>
+    <button class="btn" id="gNext" style="display:none;margin-top:16px">Suivante</button>
+    <div class="piles">
+      <div class="pile can"><h4>Conforme</h4><div id="pileCan"></div></div>
+      <div class="pile cannot"><h4>Pas conforme</h4><div id="pileCannot"></div></div>
+    </div>
+  </div>
+</div></section>
+<section id="quiz"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 7</span>
+    <h2>Le quiz final</h2>
+    <p class="lead">Huit questions pour vérifier que tout est bien rentré.</p>
+  </div>
+  <div class="quiz reveal" id="quizBox" aria-live="polite"></div>
+</div></section>
+
+
+<footer id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ol>
+    <li>Loi n° 2021-1485 du 15 novembre 2021 visant à réduire l'empreinte environnementale du numérique en France, Légifrance : <a href="https://www.legifrance.gouv.fr/eli/loi/2021/11/15/2021-1485/jo/texte" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/eli/loi/2021/11/15/2021-1485/jo/texte</a></li>
+    <li>Décret n° 2022-1084 du 29 juillet 2022 relatif à la stratégie numérique responsable, Légifrance : <a href="https://www.legifrance.gouv.fr/eli/decret/2022/7/29/2022-1084/jo/texte" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/eli/decret/2022/7/29/2022-1084/jo/texte</a></li>
+    <li>Loi n° 2020-105 du 10 février 2020 relative à la lutte contre le gaspillage et à l'économie circulaire, Légifrance : <a href="https://www.legifrance.gouv.fr/eli/loi/2020/2/10/2020-105/jo/texte" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/eli/loi/2020/2/10/2020-105/jo/texte</a></li>
+    <li>Décret n° 2024-134 du 21 février 2024 (achats issus du réemploi), Légifrance : <a href="https://www.legifrance.gouv.fr/eli/decret/2024/2/21/2024-134/jo/texte" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/eli/decret/2024/2/21/2024-134/jo/texte</a></li>
+    <li>Décret n° 2023-266 du 12 avril 2023 (réemploi du matériel informatique réformé), Légifrance : <a href="https://www.legifrance.gouv.fr/eli/decret/2023/4/12/2023-266/jo/texte" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/eli/decret/2023/4/12/2023-266/jo/texte</a></li>
+    <li>Décret n° 2022-1413 du 7 novembre 2022 (prix solidaires du matériel cédé aux associations), Légifrance : <a href="https://www.legifrance.gouv.fr/eli/decret/2022/11/7/2022-1413/jo/texte" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/eli/decret/2022/11/7/2022-1413/jo/texte</a></li>
+    <li>Ministère de la Transition écologique, « Le numérique responsable » : <a href="https://www.ecologie.gouv.fr/politiques-publiques/numerique-responsable" target="_blank" rel="noopener">https://www.ecologie.gouv.fr/politiques-publiques/numerique-responsable</a></li>
+    <li>CGDD, guide de mise en œuvre de l'article 58 de la loi AGEC (2024) : <a href="https://www.ecologie.gouv.fr/sites/default/files/publications/cgdd_guide_article_58_loi_agec_0.pdf" target="_blank" rel="noopener">https://www.ecologie.gouv.fr/sites/default/files/publications/cgdd_guide_article_58_loi_agec_0.pdf</a></li>
+    <li>Arcep, « Référentiel général de l'écoconception des services numériques » : <a href="https://www.arcep.fr/demarches-et-services/professionnels/referentiel-general-ecoconception-services-numeriques.html" target="_blank" rel="noopener">https://www.arcep.fr/demarches-et-services/professionnels/referentiel-general-ecoconception-services-numeriques.html</a></li>
+    <li>Maire-info, « Stratégie numérique responsable : un décret précise ce que la loi exige des collectivités » (5 septembre 2022) : <a href="https://www.maire-info.com/numerique/strategie-numerique-responsable-un-decret-precise-ce-que-la-loi-exige-collectivites-article-26669" target="_blank" rel="noopener">https://www.maire-info.com/numerique/strategie-numerique-responsable-un-decret-precise-ce-que-la-loi-exige-collectivites-article-26669</a></li>
+  </ol>
+
+  <details class="legal" id="mentions">
+    <summary>Mentions légales</summary>
+    <div class="legal-body">
+      <p><b>Éditeur et directeur de la publication :</b> Shams Guettaf, à titre non professionnel. Ses éléments d'identification personnelle ont été communiqués à l'hébergeur.</p>
+      <p><b>Hébergeur :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://pages.github.com" target="_blank" rel="noopener">pages.github.com</a></p>
+      <p><b>Données personnelles :</b> cette page ne collecte aucune donnée, ne dépose aucun cookie et ne charge aucune ressource extérieure. Les réponses aux jeux restent dans le navigateur. L'hébergeur indique que l'adresse IP des visiteurs d'un site GitHub Pages est enregistrée à des fins de sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">documentation GitHub Pages</a>).</p>
+      <p><b>Contenu :</b> document de sensibilisation, qui ne remplace ni les textes officiels ni l'avis d'un juriste. Seuls les textes publiés sur Légifrance font foi. Les liens externes relèvent de la responsabilité de leurs éditeurs.</p>
+      <p class="legal-ref">Mentions établies conformément à l'article 1er-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.</p>
+    </div>
+  </details>
+
+  <div class="bottom">
+    <span>Document mis à jour le 1er décembre 2026 à partir des textes en vigueur à cette date.</span>
+    <a href="#" style="color:inherit">Retour en haut</a>
+  </div>
+</div></footer>
+
+<button id="toTop" aria-label="Retour en haut"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const CFG={"words": ["plus sobre", "en clair", "pour les collectivités", "pas à pas"], "orbit": [], "checkDone": "votre démarche est engagée.", "game": [{"s": "Une commune de 60 000 habitants n'a toujours pas de stratégie numérique responsable en 2026.", "v": 0, "e": "Les communes de plus de 50 000 habitants devaient la définir au plus tard le 1er janvier 2025 (loi REEN, art. 35)."}, {"s": "Une commune de 8 000 habitants n'a pas de stratégie numérique responsable.", "v": 1, "e": "L'obligation de stratégie vise les communes et les intercommunalités de plus de 50 000 habitants. Les règles d'achat et de réemploi s'appliquent, elles, à toutes les collectivités."}, {"s": "Acheter des ordinateurs reconditionnés pour atteindre la part de réemploi.", "v": 1, "e": "Pour le matériel informatique et la téléphonie, 20 % de la dépense doit être issue du réemploi ou de la réutilisation à partir de 2024 (décret n° 2024-134)."}, {"s": "Envoyer directement à la benne tout le parc informatique réformé, en bon état, en 2026.", "v": 0, "e": "Depuis 2025, au moins 50 % du matériel informatique réformé doit être orienté vers le réemploi ou la réutilisation (décret n° 2023-266)."}, {"s": "Donner des ordinateurs réformés à une association reconnue d'intérêt général.", "v": 1, "e": "C'est autorisé par le décret n° 2022-1413 du 7 novembre 2022."}, {"s": "Ignorer l'indice de réparabilité pour l'achat de smartphones.", "v": 0, "e": "Il est pris en compte lors de l'achat de produits numériques depuis le 1er janvier 2023 (loi REEN, art. 15)."}, {"s": "Compter un don de matériel reçu pour atteindre l'objectif d'achat issu du réemploi.", "v": 1, "e": "Le décret n° 2024-134 permet de comptabiliser l'acquisition par le don."}, {"s": "Présenter le bilan de la stratégie numérique responsable dans le rapport développement durable.", "v": 1, "e": "C'est prévu par la loi REEN, article 35, et par l'article L2311-1-1 du CGCT."}, {"s": "Ne déclarer nulle part les achats issus du réemploi.", "v": 0, "e": "Les dépenses font l'objet d'une déclaration annuelle, sur le portail national des données ouvertes depuis 2025."}, {"s": "Utiliser le RGESN pour évaluer le nouveau site internet de la ville.", "v": 1, "e": "Le référentiel propose 78 critères pour s'assurer qu'un service s'inscrit dans une démarche d'écoconception (Arcep)."}], "quiz": [{"q": "Quelle loi vise à réduire l'empreinte environnementale du numérique ?", "o": ["La loi REEN du 15 novembre 2021", "La loi de 1881", "Le RGPD"], "a": 0, "e": "Loi n° 2021-1485 du 15 novembre 2021."}, {"q": "Qui doit adopter une stratégie numérique responsable ?", "o": ["Toutes les communes", "Les communes et intercommunalités de plus de 50 000 habitants", "Seulement l'État"], "a": 1, "e": "Loi REEN, article 35."}, {"q": "Avant quelle date cette stratégie devait-elle être définie ?", "o": ["Le 1er janvier 2025", "Le 1er janvier 2030", "Aucune date"], "a": 0, "e": "Avec un programme de travail préalable avant le 1er janvier 2023."}, {"q": "Part minimale de réemploi pour l'achat de matériel informatique à partir de 2024 :", "o": ["5 %", "20 %", "80 %"], "a": 1, "e": "Décret n° 2024-134 : 20 % en 2024, 25 % en 2027, 30 % en 2030."}, {"q": "Depuis 2025, quelle part du matériel informatique réformé doit aller au réemploi ?", "o": ["Au moins 50 %", "10 %", "100 %"], "a": 0, "e": "Décret n° 2023-266 du 12 avril 2023."}, {"q": "Prix maximal de revente solidaire d'un ordinateur portable par une association :", "o": ["50 euros", "180 euros", "500 euros"], "a": 1, "e": "Décret n° 2022-1413 du 7 novembre 2022."}, {"q": "Combien de critères compte le RGESN ?", "o": ["12", "78", "300"], "a": 1, "e": "Le référentiel publié en mai 2024 propose 78 critères."}, {"q": "Où figure le bilan annuel de la stratégie numérique responsable ?", "o": ["Dans le rapport développement durable", "Dans le bulletin municipal", "Nulle part"], "a": 0, "e": "Loi REEN, article 35 ; CGCT, article L2311-1-1."}], "quizPerfect": "Sans faute. Votre numérique est sur la bonne voie."};
+
+function EXTRA(){
+  document.querySelectorAll('.bars').forEach(b=>{
+    if(!('IntersectionObserver' in window)){b.classList.add('in');return}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){b.classList.add('in');io.disconnect()}}),{threshold:.3});io.observe(b)});
+  const t=document.getElementById('snT'),n=document.getElementById('snN'),o=document.getElementById('snOut');
+  if(!t)return;
+  const run=()=>{const v=+n.value||0;let yes=false,txt;
+    if(t.value==='a'){txt='<b>Pas d\'obligation de stratégie au titre de l\'article 35</b>Cet article vise les communes et les intercommunalités à fiscalité propre de plus de 50 000 habitants. Les règles d\'achat et de réemploi s\'appliquent en revanche à toutes les collectivités.';}
+    else if(v>50000){yes=true;txt='<b>Oui, une stratégie numérique responsable est obligatoire</b>À définir au plus tard le 1er janvier 2025, après un programme de travail au plus tard le 1er janvier 2023, avec un bilan annuel dans le rapport développement durable.';}
+    else{txt='<b>Pas d\'obligation de stratégie</b>Le seuil est de plus de 50 000 habitants. Les règles d\'achat issu du réemploi et de réemploi du matériel réformé s\'appliquent quand même.';}
+    o.className='who-out '+(yes?'yes':'no');o.innerHTML=txt+'<br><span class="ref">Loi REEN, art. 35 ; décret n° 2022-1084</span>'};
+  t.onchange=run;n.oninput=run;run();
+}
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Titre tapé à la machine
+const words=CFG.words;
+let wi=0,ci=0,del=false;const typed=$('#typed');
+(function type(){const w=words[wi];typed.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1800)}
+  else if(ci>0){ci--;setTimeout(type,35)}
+  else{del=false;wi=(wi+1)%words.length;setTimeout(type,300)}})();
+
+// Pluie de bits
+const bits=$('#bits');
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='bit';
+  s.textContent=Math.random()>.5?'1':'0';s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(6+Math.random()*10)+'s';
+  s.style.animationDelay=(-Math.random()*12)+'s';bits.appendChild(s)}
+
+// Satellites de l'orbite, placés en cercle
+(function(){const ring=$('.ring');if(!ring)return;ring.innerHTML='';
+  CFG.orbit.forEach((t,i)=>{
+    const a=i*Math.PI/2-Math.PI/2,r=44;const d=document.createElement('div');d.className='sat';
+    d.style.left=(50+r*Math.cos(a))+'%';d.style.top=(50+r*Math.sin(a))+'%';
+    d.innerHTML='<span>'+t+'</span>';ring.appendChild(d)})})();
+
+// Défilement : barre, menu actif, bouton haut, parcours
+const bar=$('#progress'),toTop=$('#toTop'),navLinks=$$('nav a');
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  toTop.classList.toggle('show',h.scrollTop>600);
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  if(!$('#path'))return;const p=$('#path').getBoundingClientRect(),vh=innerHeight;
+  const ratio=Math.min(1,Math.max(0,(vh*.6-p.top)/p.height));
+  $('#pathFill').style.height=(ratio*100)+'%';
+  $$('#path .step').forEach(st=>st.classList.toggle('lit',st.getBoundingClientRect().top<vh*.6))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$$('a[href="#mentions"]').forEach(a=>a.addEventListener('click',()=>$('#mentions').open=true));
+
+// Apparition au défilement, compteurs, barres
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.counter').forEach(countUp);
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t)},60)}
+
+// Inclinaison 3D au survol
+if(!reduce)$$('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// Effet d'onde sur les boutons
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';
+  const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),650)});
+
+// Détecteur, cartes, accordéon
+$$('.chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+$$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('turned')));
+$$('.right button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+
+// Accessibilité clavier et lecteurs d'écran
+function activable(el,role,onAct){el.setAttribute('tabindex','0');el.setAttribute('role',role);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onAct()}})}
+$$('.chip').forEach(c=>{const ans=c.querySelector('.ans');ans.id=ans.id||('ans'+Math.random().toString(36).slice(2));
+  c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls',ans.id);
+  activable(c,'button',()=>c.click());
+  new MutationObserver(()=>c.setAttribute('aria-expanded',c.classList.contains('open'))).observe(c,{attributes:true,attributeFilter:['class']})});
+$$('.flip').forEach(f=>{const fr=f.querySelector('.front'),bk=f.querySelector('.back');
+  f.setAttribute('aria-label',fr.querySelector('h3').textContent+' : retourner la carte');
+  const sync=()=>{const t=f.classList.contains('turned');f.setAttribute('aria-pressed',t);fr.setAttribute('aria-hidden',t);bk.setAttribute('aria-hidden',!t);bk.setAttribute('aria-live','polite')};
+  activable(f,'button',()=>f.click());sync();
+  new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']})});
+$$('#check .item').forEach(i=>{i.setAttribute('aria-checked','false');
+  i.setAttribute('aria-label',i.querySelector('h3').textContent);
+  activable(i,'checkbox',()=>i.click());
+  new MutationObserver(()=>i.setAttribute('aria-checked',i.classList.contains('done'))).observe(i,{attributes:true,attributeFilter:['class']})});
+$$('.right button').forEach(b=>{const body=b.nextElementSibling;body.id='r'+Math.random().toString(36).slice(2);
+  b.setAttribute('aria-controls',body.id);b.setAttribute('aria-expanded','false');
+  b.querySelector('.plus').setAttribute('aria-hidden','true');
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.parentElement.classList.contains('open')))});
+$$('.ring,.orbit-zone').forEach(e=>e.setAttribute('aria-hidden','true'));
+
+// Check-list
+const items=$$('#check .item');
+items.forEach(i=>i.addEventListener('click',()=>{i.classList.toggle('done');
+  const p=Math.round(items.filter(x=>x.classList.contains('done')).length/items.length*100);
+  $('#meterBar').style.width=p+'%';
+  $('#meterLabel').textContent=p+' % de la check-list cochée'+(p===100?' : '+CFG.checkDone:'')}));
+
+// Jeu peut / ne peut pas
+const G=CFG.game||[];
+let gi=0,gs=0;
+function gRender(){const it=G[gi];$('#gCount').textContent=`Affirmation ${gi+1} sur ${G.length}`;
+  const st=$('#gStmt');st.classList.add('out');
+  setTimeout(()=>{st.textContent=it.s;st.classList.remove('out')},200);
+  $$('.gbtn').forEach(b=>b.disabled=false);$('#gFeed').className='gfeed';$('#gNext').style.display='none'}
+if(G.length){$$('.gbtn').forEach(b=>b.addEventListener('click',()=>{const it=G[gi],ok=(+b.dataset.v===it.v);
+  if(ok)gs++;$('#gScore').textContent='Bonnes réponses : '+gs;
+  $$('.gbtn').forEach(x=>x.disabled=true);
+  const f=$('#gFeed');f.innerHTML=(ok?'<b>Bien vu.</b> ':'<b>Raté.</b> ')+it.e;f.className='gfeed show';
+  const d=document.createElement('div');d.textContent=it.s;$(it.v?'#pileCan':'#pileCannot').appendChild(d);
+  const n=$('#gNext');n.style.display='inline-flex';setTimeout(()=>n.focus(),50);
+  if(gi===G.length-1){n.textContent='Rejouer';n.onclick=()=>{gi=0;gs=0;$('#gScore').textContent='Bonnes réponses : 0';$('#pileCan').innerHTML='';$('#pileCannot').innerHTML='';n.textContent='Suivante';gRender()}}
+  else n.onclick=()=>{gi++;gRender();setTimeout(()=>$('.gbtn.can').focus(),250)}}));
+gRender();}
+
+// Quiz final
+const Q=CFG.quiz;
+let qi=0,score=0;const box=$('#quizBox');
+function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+  for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
+    s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
+    box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+function render(){
+  if(qi>=Q.length){box.innerHTML=`<div class="score"><div class="big">${score}/${Q.length}</div><p>${score===Q.length?CFG.quizPerfect:score>=Q.length-2?"Très bien, les bases sont solides.":"Un petit tour dans les chapitres et ce sera parfait."}</p><button class="btn" id="replay">Rejouer</button></div>`;
+    $('#replay').onclick=()=>{qi=0;score=0;render()};if(score>=Q.length-2&&!reduce)confetti();return}
+  const it=Q[qi];
+  box.innerHTML=`<div class="q-head"><span>Question ${qi+1} sur ${Q.length}</span><span>Score : ${score}</span></div><div class="q-bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="q-text">${it.q}</div><div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="explain"></div><button class="btn" style="display:none">Question suivante</button>`;
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    box.querySelectorAll('.opt')[it.a].classList.add('good');
+    if(i===it.a)score++;else b.classList.add('bad');
+    const ex=box.querySelector('.explain');ex.className='explain show';ex.innerHTML=(i===it.a?'<b>Exact.</b> ':'<b>Pas tout à fait.</b> ')+it.e;
+    const n=box.querySelector('.btn');n.style.display='inline-flex';n.onclick=()=>{qi++;render();const f=box.querySelector('.opt');if(f)f.focus()};n.focus()}))}
+render();
+
+if(window.EXTRA)EXTRA();
+
+</script>
+</body>
+</html>
